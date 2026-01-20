@@ -1,0 +1,135 @@
+{
+  "name": "tork-governance",
+  "displayName": "Tork AI Governance",
+  "description": "Real-time AI governance, PII detection, and policy validation for AI-powered applications",
+  "version": "1.0.0",
+  "publisher": "torknetwork",
+  "icon": "resources/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "governance",
+    "pii",
+    "security",
+    "compliance",
+    "llm",
+    "safety",
+    "privacy",
+    "gdpr",
+    "hipaa"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/torkjacobs/tork-vscode"
+  },
+  "homepage": "https://tork.network",
+  "bugs": {
+    "url": "https://github.com/torkjacobs/tork-vscode/issues"
+  },
+  "license": "MIT",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tork.scanFile",
+        "title": "Tork: Scan Current File"
+      },
+      {
+        "command": "tork.evaluateSelection",
+        "title": "Tork: Evaluate Selection"
+      },
+      {
+        "command": "tork.showReport",
+        "title": "Tork: Show Governance Report"
+      },
+      {
+        "command": "tork.configureApiKey",
+        "title": "Tork: Configure API Key"
+      },
+      {
+        "command": "tork.validatePolicy",
+        "title": "Tork: Validate Policy"
+      }
+    ],
+    "configuration": {
+      "title": "Tork AI Governance",
+      "properties": {
+        "tork.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your Tork API key for cloud-based governance checks"
+        },
+        "tork.autoScanOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically scan files for PII when saved"
+        },
+        "tork.autoScanOnType": {
+          "type": "boolean",
+          "default": false,
+          "description": "Scan for PII as you type (may impact performance)"
+        },
+        "tork.serverUrl": {
+          "type": "string",
+          "default": "https://api.tork.network",
+          "description": "Tork API server URL"
+        },
+        "tork.enableStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show governance score in status bar"
+        },
+        "tork.piiSeverity": {
+          "type": "string",
+          "enum": ["error", "warning", "info"],
+          "default": "warning",
+          "description": "Severity level for PII detection diagnostics"
+        }
+      }
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "tork.evaluateSelection",
+          "when": "editorHasSelection",
+          "group": "tork"
+        },
+        {
+          "command": "tork.scanFile",
+          "group": "tork"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "tork.scanFile",
+        "key": "ctrl+shift+t",
+        "mac": "cmd+shift+t",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.22.0",
+    "typescript": "^5.3.0"
+  }
+}

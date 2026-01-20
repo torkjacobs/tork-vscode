@@ -1,0 +1,46 @@
+# Source files (not needed in package)
+src/**
+*.ts
+tsconfig.json
+
+# Development files
+.gitignore
+.eslintrc*
+.prettierrc*
+.editorconfig
+
+# Test files
+test-files/**
+**/*.test.ts
+**/*.spec.ts
+.vscode-test/**
+coverage/**
+
+# Build artifacts
+*.tsbuildinfo
+
+# Documentation source
+docs/**
+
+# Git
+.git/**
+.github/**
+
+# Node
+node_modules/**
+
+# IDE
+.idea/**
+.vscode/**
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+*.log
+*.md
+!README.md
+!CHANGELOG.md
